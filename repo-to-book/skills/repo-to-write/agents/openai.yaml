@@ -1,6 +1,6 @@
 interface:
   display_name: "Repo to Write"
   short_description: "按已确认 outline.md 与章内素材，在同目录写完整样章供评审，风格确认后完成余章及 HTML/PDF"
-  default_prompt: "使用 $repo-to-write，读取专题目录下的 outline.md 与各章 materials.md，按已确认大纲先写一章完整样章，请我评审。等我确认风格后一次写完余章，统稿并构建离线 HTML。不拆章合章，不用引导式问句标题，保留必要英文术语。"
+  default_prompt: "使用 $repo-to-write，读取专题目录下的 outline.md 与各章 materials.md，按已确认大纲先写一章完整样章，冷眼审校并核实后附风格选项供我评审。等我确认风格后一次写完余章，统稿并构建离线 HTML。不拆章合章，不用引导式问句标题，保留必要英文术语。"
 policy:
   allow_implicit_invocation: false
