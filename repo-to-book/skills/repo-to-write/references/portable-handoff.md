@@ -37,12 +37,12 @@ python <skill-dir>/scripts/book.py build <专题目录>
 
 ## 三、仅聊天环境
 
-在没有文件执行工具的聊天界面中，可按 `START_HERE.md` 顺序提供 `outline.md` 与对应章节的 `materials.md`、图片。模型直接输出该章 `manuscript.md` 的内容，由用户保存至 `chapters/<id>/manuscript.md` 后在本地运行 `book.py build <专题目录>`。
+在没有文件执行工具的聊天界面中，可按 `START_HERE.md` 顺序提供 `outline.md` 与对应章节的 `materials.md`、图片。模型先输出完整样章，在对话中等待评审并修订。用户确认风格后连续输出余章，如遇回复长度限制则按原章序接续。每章交付对应 `manuscript.md` 的内容，由用户保存至 `chapters/<id>/manuscript.md` 后在本地运行 `book.py build <专题目录>`。
 
 ## 四、补调研与增量更新
 
 由于研究材料（`materials.md`、`assets/`）与正式正文（`manuscript.md`）在同一章节目录下分文件存放：
 
-1. 写作中若发现材料缺口，在 `writing-review.md` 和 `book.json` 的 `core_gaps` 中记录具体问题，继续写其他无依赖章节。
+1. 写作中若发现材料缺口，在 `writing-review.md` 和 `book.json` 的 `core_gaps` 中记录具体问题，样章阶段先说明该缺口对样章的影响；风格确认后可继续写其他无依赖章节。
 2. 回到研究阶段补充查证时，直接更新对应章的 `materials.md`、`assets/` 或 `sources.md`，手改过的 `manuscript.md` 自然保留。
 3. 补齐材料后，写作模型只需对照更新后的 `materials.md` 修订对应章节的 `manuscript.md`，再重新运行 `book.py build <专题目录>`。
