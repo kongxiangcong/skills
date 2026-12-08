@@ -417,13 +417,7 @@ def prepare_book(root: Path) -> None:
     config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     review_path = root / "writing-review.md"
     if not review_path.exists():
-        review_path.write_text(
-            "# 写作与出版复核\n\n<!-- r2b:pending -->\n\n"
-            "## 大纲约定兑现与术语检查\n\n## 图文及来源一致性\n\n"
-            "## 影响写作的已知缺口\n\n"
-            "## 实际渲染检查与未执行项\n\n尚未完成统稿或出版。HTML 默认，PDF 仅用户要求时生成。\n",
-            encoding="utf-8",
-        )
+        shutil.copyfile(SKILL_ROOT / "assets/book-template/writing-review.md", review_path)
     (root / "START_HERE.md").write_text(start_here(research), encoding="utf-8")
 
 

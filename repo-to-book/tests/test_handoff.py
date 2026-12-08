@@ -214,11 +214,17 @@ class HandoffTests(unittest.TestCase):
         self.assertFalse((self.bundle / 'dist').exists())
         with self.assertRaisesRegex(book.BookError, '模板'):
             book.Book(self.bundle).html()
-        # Re-running prepare_book preserves user-edited manuscript.md
+        review = self.bundle / 'writing-review.md'
+        template = book.SKILL_ROOT / 'assets/book-template/writing-review.md'
+        self.assertEqual(review.read_bytes(), template.read_bytes())
+        recorded_choice = '样章已确认：采用输入走读。'
+        review.write_text(recorded_choice, encoding='utf-8')
+        # Re-running prepare_book preserves user edits and approval records.
         custom_prose = '# 第 1 章 · 自定义正文\n\n已手写内容。\n'
         (self.bundle / 'chapters/01-overview/manuscript.md').write_text(custom_prose, encoding='utf-8')
         book.prepare_book(self.bundle)
         self.assertEqual((self.bundle / 'chapters/01-overview/manuscript.md').read_text(encoding='utf-8'), custom_prose)
+        self.assertEqual(review.read_text(encoding='utf-8'), recorded_choice)
 
     def test_prepare_rejects_stage_two_reserved_paths(self):
         (self.bundle / 'book.json').write_text('{}', encoding='utf-8')

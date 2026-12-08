@@ -209,7 +209,8 @@ def start_here(obj: Dict[str, Any]) -> str:
 
 ```bash
 python <repo-to-write>/scripts/book.py prepare <本专题目录>
-# 按 outline.md 和各章 materials.md 写完 chapters/*/manuscript.md，并更新 writing-review.md
+# 先按大纲和本章材料写完整样章，冷审并核实后附风格选项交用户评审，并在 writing-review.md 记录进度
+# 用户确认风格后一次写完其余章节，再统稿并执行以下命令
 python <repo-to-write>/scripts/book.py check <本专题目录>
 python <repo-to-write>/scripts/book.py build <本专题目录>
 # 只有明确需要 PDF 时：安装 requirements-pdf.txt 和 Chromium，再加 --format pdf
